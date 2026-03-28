@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chivito. — Pitch Deck</title>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --bg-elevated: #F7F7F7;
+    --bg-invert: #000000;
+    --text: #000000;
+    --text-secondary: #555555;
+    --text-muted: #999999;
+    --accent: #E86452;
+    --accent-dark: #C8503F;
+    --accent-bg: rgba(232,100,82,0.08);
+    --border: #E0E0E0;
+    --font-display: 'Clash Display', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: white; }
+
+  /* ═══════ SLIDE SYSTEM ═══════ */
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 120px;
+    position: relative;
+    scroll-snap-align: start;
+    overflow: hidden;
+  }
+
+  .slide.dark {
+    background: var(--bg-invert);
+    color: white;
+  }
+
+  .slide.accent {
+    background: var(--accent);
+    color: white;
+  }
+
+  .slide.light-gray {
+    background: var(--bg-elevated);
+  }
+
+  /* Slide number */
+  .slide-num {
+    position: absolute;
+    bottom: 40px;
+    right: 60px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    opacity: 0.3;
+    letter-spacing: 0.05em;
+  }
+
+  /* Logo watermark */
+  .slide-logo {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    opacity: 0.25;
+    letter-spacing: -0.02em;
+  }
+
+  .slide-logo .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ═══════ TYPOGRAPHY ═══════ */
+  .mega {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(64px, 9vw, 120px);
+    letter-spacing: -0.06em;
+    line-height: 0.9;
+  }
+
+  .hero-text {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(40px, 5.5vw, 72px);
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .subtitle {
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .dark .label { color: var(--accent); }
+  .accent .label { color: rgba(255,255,255,0.6); }
+
+  .accent-dot { color: var(--accent); }
+  .accent .accent-dot { color: white; }
+  .dark .accent-dot { color: var(--accent); }
+
+  /* ═══════ GRID LAYOUTS ═══════ */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 56px;
+  }
+
+  .four-col {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  /* ═══════ CARDS ═══════ */
+  .feature-card {
+    padding: 36px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+  }
+
+  .dark .feature-card {
+    border-color: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+  }
+
+  .feature-card .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  .feature-card h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+
+  .feature-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .dark .feature-card p { color: rgba(255,255,255,0.6); }
+
+  /* ═══════ STAT CARDS ═══════ */
+  .stat-card {
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 56px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-unit {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .stat-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  .dark .stat-desc { color: rgba(255,255,255,0.5); }
+
+  /* ═══════ FLOW DIAGRAM ═══════ */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  .flow-step .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .flow-arrow {
+    font-size: 20px;
+    opacity: 0.3;
+    flex-shrink: 0;
+  }
+
+  /* ═══════ TABLE ═══════ */
+  .model-table {
+    width: 100%;
+    margin-top: 48px;
+    border-collapse: collapse;
+  }
+
+  .model-table th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .model-table td {
+    padding: 16px 20px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .model-table td:first-child {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  /* ═══════ TIMELINE ═══════ */
+  .timeline {
+    display: flex;
+    gap: 0;
+    margin-top: 48px;
+  }
+
+  .timeline-phase {
+    flex: 1;
+    padding: 32px;
+    border-top: 3px solid var(--border);
+    position: relative;
+  }
+
+  .timeline-phase.active {
+    border-color: var(--accent);
+  }
+
+  .timeline-phase .phase-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .timeline-phase.active .phase-label { color: var(--accent); }
+
+  .timeline-phase h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .timeline-phase p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ═══════ CTA SECTION ═══════ */
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 36px;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .cta-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .cta-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+  .cta-outline {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+
+  .cta-outline:hover { border-color: white; }
+
+  .cta-black {
+    background: white;
+    color: black;
+  }
+
+  .cta-black:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+  /* ═══════ CHIVITO LOGO SVG ═══════ */
+  .chivito-iso {
+    opacity: 0.06;
+    position: absolute;
+  }
+
+  /* ═══════ RESPONSIVE ═══════ */
+  @media (max-width: 900px) {
+    .slide { padding: 60px 32px; }
+    .two-col { grid-template-columns: 1fr; gap: 40px; }
+    .three-col { grid-template-columns: 1fr; }
+    .four-col { grid-template-columns: 1fr 1fr; }
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); }
+    .timeline { flex-direction: column; }
+  }
+
+  /* ═══════ ANIMATIONS ═══════ */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .anim { opacity: 0; }
+  .anim.visible { animation: fadeInUp 0.7s ease-out forwards; }
+  .anim.d1 { animation-delay: 0.1s; }
+  .anim.d2 { animation-delay: 0.2s; }
+  .anim.d3 { animation-delay: 0.3s; }
+  .anim.d4 { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 1 — COVER
+     ══════════════════════════════════════════ -->
+<div class="slide dark" style="justify-content:center;align-items:center;text-align:center">
+  <!-- Chivito isotipo background watermark -->
+  <svg class="chivito-iso" style="top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <path d="m246.1 13.92c-2.27-4.72-5.32-3.74-8.19-2.56-5.8 2.56-24.87 12.44-36.9 17.16-7.31 3.02-15.97 10.84-28.32 19.62l-1.01-0.83-13.43-10.06c-3.3-1.91-21-5.94-28.46-8.17-4.09-1.15-7.69-1.19-11.2 0-2.38 0.83-4.2 1.57-6.36 1.64-4.19 0.12-17.54-1.96-21.53-2.2-4.87-0.28-6.88 1.2-10.64 4.96l-7.1 6.76c-16.6-6.76-40.77-16.25-57.72-24.56-5.58-2.87-8.83 2.58-8.27 8.03 0.47 5 7.41 21.46 15.07 31.85 5 6.57 16.32 12.65 25.72 16.41 0.15 0.64 0.34 1.16 0.38 1.54 0.43 5.4 0.34 14.42 0.98 22.5 0.38 3.25-0.93 5.02-2.18 7.2-6.22 9.74-16.01 23.5-22.46 32.47-3.47 4.87-4.16 8.63-3.56 13.2 0.23 1.77-1.73 8.24-1.35 16.06 0.19 3.98 3.01 7.64 7 10.8 2.22 1.81 2.22 6.77 7.57 10.8 4.78 3.45 13.96 6.7 21.22 7.89 5.8 0.73 10.85-2.09 16.88-4.22 7.16-2.27 16.51-3.62 23.67-5.1 6.27-1.29 11.38 2.64 13.19 8.56l19.64 51.94 38.29-30.32v-85.88l-0.78 0.24-18.55 33.33c-1.05 1.63-1.93 2.19-4.85 2.97-11.65 2.97-41.57 10.07-61.65 14.74-9.05 1.96-14.68 4.73-20.8 6.27-6.5 1.76-19.26-3.24-23.15-7.81-1.06-1.72-0.87-1.77 1.19-1.49 16.45 1.15 28.85-6.04 38.86-14.87l-4.62-0.28c-10.39 5.93-19.39 8.39-30.8 8.1-5.1-0.09-5.88-0.33-6.89-2.13-0.74-2.77-1.11-7.39 0.69-9.48 1.43-1.77 6.58-3.21 10.38-5.53 5.01-3.06 6.82-5.66 6.22-8.77-0.33-3.61-1.21-3.38-5.49-1.89-3.76 1.2-8.11 2.83-12.63 3.94-3.25 0.87-5.37-0.71-6.01-3.68 1.43-4.39 18.74-27.79 28.75-41.95l-0.23-3.39c-0.19-6.26-0.79-13.41-0.88-20.6-0.05-4.14 1.67-8.17 5.23-11.83l25.44-27.37c1.33-1.44 2.06-1.3 3.45-1.16l6.22 0.55-5.39 13.28 0.55 0.1c10.62-4.91 18.65-8.57 29.5-14.16 2.27-1.02 4.29-0.33 6.51 0.18l19.35 5.08 6.22 14.05 1.01-0.24 2.57-10.29 10.34 7.09-2.17 10.3 0.88-0.6c11.65-10.2 25.22-21.92 32.48-24.98l28.75-14.52-25.67 17.87c-4.35 3.24-5.78 5.97-7.68 10l-17.22 34.35 13.48-4.03-11.93 20.14 7.16-2.27 29.69 71.61 6.54-4.28-30.2-71.05c0.74-3.06 5.31-10.3 8.23-14.87 7.89-4.13 18.6-7.37 24.67-12.1 12.24-9.2 16.09-19.22 23.34-39.27 1.96-5.68 1.14-10.4-1.04-14.79zm-188.2 42.84-7.36-12.05c-4.24-5.11-11.73-8.63-20.57-14.71l0.18-0.37 37.7 15.88 0.83 0.65-9.7 10.39c-0.33 0.33-0.8 0.38-1.08 0.21z" fill="white"/>
+  </svg>
+
+  <div style="position:relative;z-index:1">
+    <div class="mega anim" style="margin-bottom:24px">Chivito<span class="accent-dot">.</span></div>
+    <p class="subtitle anim d1" style="margin:0 auto;color:rgba(255,255,255,0.6);max-width:500px">Publicidad contextual para streamers, impulsada por IA en tiempo real.</p>
+    <div style="margin-top:48px" class="anim d2">
+      <span style="font-family:var(--font-mono);font-size:13px;color:rgba(255,255,255,0.3);letter-spacing:0.05em">Pitch Deck · Marzo 2026</span>
+    </div>
+  </div>
+  <span class="slide-num">01/10</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 2 — PROBLEMA
+     ══════════════════════════════════════════ -->
+<div class="slide">
+  <div class="label anim">El problema</div>
+  <h2 class="hero-text anim d1">La publicidad en streaming<br>está rota<span class="accent-dot">.</span></h2>
+  <div class="three-col" style="margin-top:56px">
+    <div class="feature-card anim d1">
+      <div class="card-icon" style="background:var(--accent-bg)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E86452" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></div>
+      <h3>Los viewers las skipean</h3>
+      <p>Los pre-roll y mid-roll interrumpen el contenido. El 87% de los viewers reporta que los ads genéricos arruinan la experiencia.</p>
+    </div>
+    <div class="feature-card anim d2">
+      <div class="card-icon" style="background:var(--accent-bg)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E86452" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <h3>Sponsors sin contexto</h3>
+      <p>Las marcas pagan por impresiones sin saber si el momento es relevante. El targeting es demográfico, no contextual.</p>
+    </div>
+    <div class="feature-card anim d3">
+      <div class="card-icon" style="background:var(--accent-bg)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E86452" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <h3>Streamers pierden revenue</h3>
+      <p>Solo el top 1% monetiza bien. El 99% restante no tiene herramientas para conectar con sponsors de forma escalable.</p>
+    </div>
+  </div>
+  <div class="slide-logo"><span class="dot"></span> Chivito.</div>
+  <span class="slide-num">02/10</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 3 — SOLUCIÓN
+     ══════════════════════════════════════════ -->
+<div class="slide accent">
+  <div class="label anim">La solución</div>
+  <h2 class="hero-text anim d1" style="max-width:800px">Publicidad que aparece en el momento exacto en que es relevante<span class="accent-dot">.</span></h2>
+  <p class="subtitle anim d2" style="color:rgba(255,255,255,0.8);margin-top:24px;max-width:640px">
+    Chivito escucha lo que dice el streamer en tiempo real, detecta el contexto con IA, y sugiere la publicidad del sponsor correcto en el momento correcto. Sin interrupciones. Sin scripts.
+  </p>
+  <div class="flow anim d3">
+    <div class="flow-step"><span class="step-num">1</span> Streamer habla</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="step-num">2</span> IA transcribe y analiza</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="step-num">3</span> Detecta contexto</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="step-num">4</span> Sugiere sponsor</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="step-num">5</span> Mención natural</div>
+  </div>
+  <span class="slide-num" style="color:rgba(255,255,255,0.3)">03/10</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 4 — CÓMO FUNCIONA
+     ══════════════════════════════════════════ -->
+<div class="slide dark">
+  <div class="label anim">Cómo funciona</div>
+  <h2 class="title anim d1">Real-time contextual engine<span class="accent-dot">.</span></h2>
+  <p class="subtitle anim d2" style="color:rgba(255,255,255,0.6);margin-top:16px">Cada 10 segundos, nuestra IA evalúa la transcripción del stream contra las campañas activas.</p>
+
+  <div class="three-col" style="margin-top:56px">
+    <div class="feature-card anim d1">
+      <h3 style="color:var(--accent)">Transcripción en vivo</h3>
+      <p>Speech-to-text en el browser, sin latencia de servidor. Resultados interim y finales con scoring de confianza.</p>
+    </div>
+    <div class="feature-card anim d2">
+      <h3 style="color:var(--accent)">Análisis LLM</h3>
+      <p>Gemini 3.1 Flash evalúa relevancia de cada campaña contra el contexto actual. Reglas de activación por contenido, métricas y tiempo.</p>
+    </div>
+    <div class="feature-card anim d3">
+      <h3 style="color:var(--accent)">Sugerencia no-intrusiva</h3>
+      <p>El streamer ve un banner privado con talking points. Decide si mencionar el sponsor o ignorarlo. Cooldown automático post-mención.</p>
+    </div>
+  </div>
+  <div class="slide-logo" style="color:white"><span class="dot"></span> Chivito.</div>
+  <span class="slide-num" style="color:rgba(255,255,255,0.3)">04/10</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 5 — FEATURES: DOS LADOS
+     ══════════════════════════════════════════ -->
+<div class="slide">
+  <div class="label anim">Plataforma</div>
+  <h2 class="title anim d1">Dos usuarios, una plataforma<span class="accent-dot">.</span></h2>
+
+  <div class="two-col" style="margin-top:56px">
+    <!-- Streamer side -->
+    <div class="anim d1">
+      <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px">Para streamers</div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="padding:20px 24px;background:var(--bg-elevated);border-radius:12px;display:flex;gap:16px;align-items:flex-start">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E86452" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          <div><strong style="font-family:var(--font-display);font-weight:600">Cámara + Mic + Transcripción</strong><br><span style="font-size:14px;color:var(--text-secondary)">Activación con un click. Multi-dispositivo, mirror mode, detección de silencio.</span></div>
+        </div>
+        <div style="padding:20px 24px;background:var(--bg-elevated);border-radius:12px;display:flex;gap:16px;align-items:flex-start">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E86452" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          <div><strong style="font-family:var(--font-display);font-weight:600">Sugerencias contextuales</strong><br><span style="font-size:14px;color:var(--text-secondary)">Banners privados con qué decir, por qué es relevante, y cuánto ganan.</span></div>
+        </div>
+        <div style="padding:20px 24px;background:var(--bg-elevated);border-radius:12px;display:flex;gap:16px;align-items:flex-start">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E86452" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <div><strong style="font-family:var(--font-display);font-weight:600">Wallet integrado</strong><br><span style="font-size:14px;color:var(--text-secondary)">Balance, historial de transacciones, y tracking de earnings por campaña.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sponsor side -->
+    <div class="anim d2">
+      <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px">Para sponsors</div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="padding:20px 24px;background:var(--bg-elevated);border-radius:12px;display:flex;gap:16px;align-items:flex-start">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E86452" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <div><strong style="font-family:var(--font-display);font-weight:600">Campaign Wizard</strong><br><span style="font-size:14px;color:var(--text-secondary)">5 pasos: elegir streamer, topics, assets, reglas de activación, y presupuesto.</span></div>
+        </div>
+        <div style="padding:20px 24px;background:var(--bg-elevated);border-radius:12px;display:flex;gap:16px;align-items:flex-start">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E86452" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <div><strong style="font-family:var(--font-display);font-weight:600">Reglas inteligentes</strong><br><span style="font-size:14px;color:var(--text-secondary)">Activación por contenido, viewers, chat activity, duración — combinables con AND/OR.</span></div>
+        </div>
+        <div style="padding:20px 24px;background:var(--bg-elevated);border-radius:12px;display:flex;gap:16px;align-items:flex-start">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E86452" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          <div><strong style="font-family:var(--font-display);font-weight:600">Dashboard de analytics</strong><br><span style="font-size:14px;color:var(--text-secondary)">Impresiones, CTR, spend, ROI. Visibilidad total sobre cada campaña activa.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-logo"><span class="dot"></span> Chivito.</div>
+  <span class="slide-num">05/10</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 6 — MERCADO
+     ══════════════════════════════════════════ -->
+<div class="slide light-gray">
+  <div class="label anim">Oportunidad de mercado</div>
+  <h2 class="title anim d1">Un mercado de USD $50B<br>que todavía no tiene esta solución<span class="accent-dot">.</span></h2>
+
+  <div class="four-col" style="margin-top:56px">
+    <div class="stat-card anim d1">
+      <div class="stat-number">$50B</div>
+      <div class="stat-unit">TAM</div>
+      <div class="stat-desc">Mercado global de live streaming advertising para 2027</div>
+    </div>
+    <div class="stat-card anim d2">
+      <div class="stat-number">8.5M</div>
+      <div class="stat-unit">STREAMERS</div>
+      <div class="stat-desc">Streamers activos mensuales solo en Twitch y YouTube</div>
+    </div>
+    <div class="stat-card anim d3">
+      <div class="stat-number">23%</div>
+      <div class="stat-unit">CAGR</div>
+      <div class="stat-desc">Crecimiento anual del mercado de streaming sponsorships</div>
+    </div>
+    <div class="stat-card anim d4">
+      <div class="stat-number" style="color:var(--accent)">0</div>
+      <div class="stat-unit">COMPETIDORES</div>
+      <div class="stat-desc">Nadie hace contextual real-time advertising con LLM para live streams</div>
+    </div>
+  </div>
+  <div class="slide-logo"><span class="dot"></span> Chivito.</div>
+  <span class="slide-num">06/10</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 7 — MODELO DE NEGOCIO
+     ══════════════════════════════════════════ -->
+<div class="slide">
+  <div class="label anim">Modelo de negocio</div>
+  <h2 class="title anim d1">Take rate sobre cada impresión contextual<span class="accent-dot">.</span></h2>
+
+  <table class="model-table anim d2">
+    <thead>
+      <tr>
+        <th>Revenue stream</th>
+        <th>Modelo</th>
+        <th>Pricing indicativo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CPM contextual</td>
+        <td>Sponsor paga por cada 1K impresiones contextuales. Chivito retiene 20-30%.</td>
+        <td>$3 - $8 CPM</td>
+      </tr>
+      <tr>
+        <td>CPC por mención</td>
+        <td>Pago cuando el streamer efectivamente menciona la marca (verificado por IA).</td>
+        <td>$0.50 - $2.00 por click</td>
+      </tr>
+      <tr>
+        <td>Subscripción Pro</td>
+        <td>Streamers acceden a analytics avanzados, prioridad de campañas, y mayor revenue share.</td>
+        <td>$9.99/mes</td>
+      </tr>
+      <tr>
+        <td>Campaign setup fee</td>
+        <td>Fee único por configuración de campaña con targeting avanzado.</td>
+        <td>$50 - $500</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="slide-logo"><span class="dot"></span> Chivito.</div>
+  <span class="slide-num">07/10</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 8 — TECH & DIFERENCIADORES
+     ══════════════════════════════════════════ -->
+<div class="slide dark">
+  <div class="label anim">Ventaja competitiva</div>
+  <h2 class="title anim d1">Tecnología que no se replica fácil<span class="accent-dot">.</span></h2>
+
+  <div class="three-col" style="margin-top:48px">
+    <div class="feature-card anim d1">
+      <h3 style="color:var(--accent)">Dynamic Prompt Engineering</h3>
+      <p>El prompt al LLM se construye en runtime con campañas activas, historial de sesión, métricas de audiencia, y cooldowns. No es un prompt estático.</p>
+    </div>
+    <div class="feature-card anim d2">
+      <h3 style="color:var(--accent)">Zero-latency transcription</h3>
+      <p>Browser-based speech recognition. Sin roundtrip a servidor para transcribir. La IA solo entra para el análisis contextual cada 10s.</p>
+    </div>
+    <div class="feature-card anim d3">
+      <h3 style="color:var(--accent)">Composite activation rules</h3>
+      <p>Los sponsors definen reglas AND/OR complejas: "sugerir cuando habla de gaming Y tiene +1000 viewers O lleva +2h streaming".</p>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;padding:32px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px" class="anim d3">
+    <div style="font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.1em">Stack tecnológico</div>
+    <p style="font-size:15px;color:rgba(255,255,255,0.6);line-height:1.7">Next.js 15 · React 19 · TypeScript · Gemini 3.1 Flash · Web Speech API · Web Audio API · Zustand · Tailwind CSS · shadcn/ui</p>
+  </div>
+  <div class="slide-logo" style="color:white"><span class="dot"></span> Chivito.</div>
+  <span class="slide-num" style="color:rgba(255,255,255,0.3)">08/10</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 9 — ROADMAP
+     ══════════════════════════════════════════ -->
+<div class="slide">
+  <div class="label anim">Roadmap</div>
+  <h2 class="title anim d1">De MVP a plataforma<span class="accent-dot">.</span></h2>
+
+  <div class="timeline anim d2">
+    <div class="timeline-phase active">
+      <div class="phase-label">Q1 2026 — Ahora</div>
+      <h4>MVP funcional</h4>
+      <p>Cámara, mic, transcripción, análisis contextual con Gemini, campaign wizard, wallet. Listo para alpha con streamers seleccionados.</p>
+    </div>
+    <div class="timeline-phase">
+      <div class="phase-label">Q2 2026</div>
+      <h4>Alpha cerrada</h4>
+      <p>10-50 streamers en LATAM. Integración con OBS/Streamlabs. Analytics dashboard para sponsors. Onboarding self-service.</p>
+    </div>
+    <div class="timeline-phase">
+      <div class="phase-label">Q3 2026</div>
+      <h4>Beta abierta</h4>
+      <p>Marketplace público de streamers. API para sponsors. Multi-idioma (ES/EN/PT). Sistema de bidding por contexto.</p>
+    </div>
+    <div class="timeline-phase">
+      <div class="phase-label">Q4 2026</div>
+      <h4>Scale</h4>
+      <p>Expansión a NA/EU. Overlay engine nativo (video/animaciones in-stream). Revenue share automático. Series A.</p>
+    </div>
+  </div>
+  <div class="slide-logo"><span class="dot"></span> Chivito.</div>
+  <span class="slide-num">09/10</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 10 — CIERRE / ASK
+     ══════════════════════════════════════════ -->
+<div class="slide dark" style="justify-content:center;align-items:center;text-align:center">
+  <svg class="chivito-iso" style="top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <path d="m246.1 13.92c-2.27-4.72-5.32-3.74-8.19-2.56-5.8 2.56-24.87 12.44-36.9 17.16-7.31 3.02-15.97 10.84-28.32 19.62l-1.01-0.83-13.43-10.06c-3.3-1.91-21-5.94-28.46-8.17-4.09-1.15-7.69-1.19-11.2 0-2.38 0.83-4.2 1.57-6.36 1.64-4.19 0.12-17.54-1.96-21.53-2.2-4.87-0.28-6.88 1.2-10.64 4.96l-7.1 6.76c-16.6-6.76-40.77-16.25-57.72-24.56-5.58-2.87-8.83 2.58-8.27 8.03 0.47 5 7.41 21.46 15.07 31.85 5 6.57 16.32 12.65 25.72 16.41 0.15 0.64 0.34 1.16 0.38 1.54 0.43 5.4 0.34 14.42 0.98 22.5 0.38 3.25-0.93 5.02-2.18 7.2-6.22 9.74-16.01 23.5-22.46 32.47-3.47 4.87-4.16 8.63-3.56 13.2 0.23 1.77-1.73 8.24-1.35 16.06 0.19 3.98 3.01 7.64 7 10.8 2.22 1.81 2.22 6.77 7.57 10.8 4.78 3.45 13.96 6.7 21.22 7.89 5.8 0.73 10.85-2.09 16.88-4.22 7.16-2.27 16.51-3.62 23.67-5.1 6.27-1.29 11.38 2.64 13.19 8.56l19.64 51.94 38.29-30.32v-85.88l-0.78 0.24-18.55 33.33c-1.05 1.63-1.93 2.19-4.85 2.97-11.65 2.97-41.57 10.07-61.65 14.74-9.05 1.96-14.68 4.73-20.8 6.27-6.5 1.76-19.26-3.24-23.15-7.81-1.06-1.72-0.87-1.77 1.19-1.49 16.45 1.15 28.85-6.04 38.86-14.87l-4.62-0.28c-10.39 5.93-19.39 8.39-30.8 8.1-5.1-0.09-5.88-0.33-6.89-2.13-0.74-2.77-1.11-7.39 0.69-9.48 1.43-1.77 6.58-3.21 10.38-5.53 5.01-3.06 6.82-5.66 6.22-8.77-0.33-3.61-1.21-3.38-5.49-1.89-3.76 1.2-8.11 2.83-12.63 3.94-3.25 0.87-5.37-0.71-6.01-3.68 1.43-4.39 18.74-27.79 28.75-41.95l-0.23-3.39c-0.19-6.26-0.79-13.41-0.88-20.6-0.05-4.14 1.67-8.17 5.23-11.83l25.44-27.37c1.33-1.44 2.06-1.3 3.45-1.16l6.22 0.55-5.39 13.28 0.55 0.1c10.62-4.91 18.65-8.57 29.5-14.16 2.27-1.02 4.29-0.33 6.51 0.18l19.35 5.08 6.22 14.05 1.01-0.24 2.57-10.29 10.34 7.09-2.17 10.3 0.88-0.6c11.65-10.2 25.22-21.92 32.48-24.98l28.75-14.52-25.67 17.87c-4.35 3.24-5.78 5.97-7.68 10l-17.22 34.35 13.48-4.03-11.93 20.14 7.16-2.27 29.69 71.61 6.54-4.28-30.2-71.05c0.74-3.06 5.31-10.3 8.23-14.87 7.89-4.13 18.6-7.37 24.67-12.1 12.24-9.2 16.09-19.22 23.34-39.27 1.96-5.68 1.14-10.4-1.04-14.79zm-188.2 42.84-7.36-12.05c-4.24-5.11-11.73-8.63-20.57-14.71l0.18-0.37 37.7 15.88 0.83 0.65-9.7 10.39c-0.33 0.33-0.8 0.38-1.08 0.21z" fill="white"/>
+  </svg>
+
+  <div style="position:relative;z-index:1">
+    <div class="label anim">El ask</div>
+    <h2 class="hero-text anim d1" style="margin-bottom:24px">Pre-seed<br><span style="color:var(--accent)">USD $500K</span></h2>
+    <p class="subtitle anim d2" style="margin:0 auto;color:rgba(255,255,255,0.6)">
+      Para escalar el equipo de ingeniería, cerrar alpha con 50 streamers en LATAM, e integrar con OBS/Streamlabs.
+    </p>
+    <div class="cta-row anim d3" style="justify-content:center;margin-top:48px">
+      <a class="cta-btn cta-primary" href="mailto:barriljuanm@gmail.com">Hablemos →</a>
+      <a class="cta-btn cta-outline" href="#">Ver demo</a>
+    </div>
+    <div style="margin-top:56px;font-family:var(--font-mono);font-size:13px;color:rgba(255,255,255,0.3)" class="anim d4">
+      barriljuanm@gmail.com
+    </div>
+  </div>
+  <span class="slide-num" style="color:rgba(255,255,255,0.3)">10/10</span>
+</div>
+
+<!-- ═══════ SCROLL ANIMATIONS ═══════ -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.anim').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
